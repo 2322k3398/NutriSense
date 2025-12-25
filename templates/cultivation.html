@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cultivation Tips</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #eef5f1;
+            margin: 0;
+            padding: 30px;
+            color: #1b5e20;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .stage {
+            background: #f1f8e9;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        ul {
+            margin: 10px 0 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌱 Cultivation Tips</h1>
+
+    <div class="card">
+        <form action="/cultivation-tips" method="post">
+            <label><b>Select Crop</b></label>
+            <select name="crop" required>
+                <option value="">-- Select Crop --</option>
+                <option value="Tomato">Tomato</option>
+                <option value="Rice">Rice</option>
+                <option value="Wheat">Wheat</option>
+            </select>
+
+            <button type="submit">Show Tips</button>
+        </form>
+    </div>
+
+    {% if tips %}
+    <div class="card">
+        <h3>Crop: {{ crop }}</h3>
+
+        <div class="stage">
+            <b>2 Weeks Before Sowing</b><br>
+            {{ tips.pre }}
+        </div>
+
+        <div class="stage">
+            <b>Week 1 – 2 (Seedling Stage)</b><br>
+            {{ tips.week1_2 }}
+        </div>
+
+        <div class="stage">
+            <b>Week 3 – 6 (Vegetative Stage)</b><br>
+            {{ tips.week3_6 }}
+        </div>
+
+        <div class="stage">
+            <b>Monitor These Pests</b>
+            <ul>
+                {% for pest in tips.pests %}
+                <li>{{ pest }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% endif %}
+
+    <a href="/">⬅ Back to Home</a>
+
+</div>
+
+</body>
+</html>

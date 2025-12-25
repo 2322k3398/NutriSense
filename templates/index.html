@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ t.title }}</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            color: white;
+        }
+
+        /* ---------- NAVBAR ---------- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .menu {
+            position: relative;
+        }
+
+        .menu button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            background: white;
+            color: #333;
+            border-radius: 10px;
+            overflow: hidden;
+            min-width: 220px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            z-index: 100;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 14px 18px;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .dropdown a:hover {
+            background: #f1f8e9;
+        }
+
+        .menu:hover .dropdown {
+            display: block;
+        }
+
+        /* ---------- CENTER CARD ---------- */
+        .center-box {
+            height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .glass-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(14px);
+            padding: 45px;
+            border-radius: 28px;
+            border: 1px solid rgba(255,255,255,0.25);
+            text-align: center;
+            width: 420px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        select, input, button.analyze {
+            width: 100%;
+            padding: 14px;
+            margin-top: 18px;
+            border-radius: 12px;
+            border: none;
+            font-size: 15px;
+            outline: none;
+        }
+
+        button.analyze {
+            background: #4CAF50;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button.analyze:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+
+        p.subtitle {
+            opacity: 0.85;
+            margin-top: 8px;
+        }
+        /* -------- SMART SERVICES SLIDE PANEL -------- */
+
+/* Services panel - hidden by default */
+.services-panel {
+    position: fixed;
+    top: 0;
+    right: -320px;          /* 👈 HIDDEN */
+    width: 300px;
+    height: 100vh;
+
+    background: #0f2f26;    /* dark green */
+    color: #e8f5e9;
+
+    transition: right 0.4s ease;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+/* When active */
+.services-panel.active {
+    right: 0;              /* 👈 SHOW */
+}
+
+.panel-header {
+    background: #2e7d32;
+    color: white;
+    padding: 18px;
+    font-size: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-header span {
+    cursor: pointer;
+}
+
+.panel-section {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.panel-section a {
+    display: block;
+    margin-top: 6px;
+    text-decoration: none;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 6px 0;
+}
+
+.smart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.smart-btn:hover {
+    background: linear-gradient(135deg, #256b2b, #388e3c);
+}
+
+.smart-sub {
+    font-size: 11px;
+    opacity: 0.85;
+}
+/* === GLOBAL COLOR VARIABLES (VERY IMPORTANT) === */
+:root {
+    --primary-green: linear-gradient(135deg, #22d67cff, #085430ff  );
+    --dark-green: #03754fff;
+}
+
+/* === ANALYZE NOW BUTTON === */
+.analyze-btn {
+    background: var(--primary-green);
+    color: #0f5132;
+    font-weight: 600;
+}
+
+/* Smart Services button - SAME GREEN as Analyze, smaller */
+.smart-btn {
+    width: 100%;
+    margin-top: 10px;
+
+    background: linear-gradient(135deg, #8fd19e, #11ae16ff); /* SAME as Analyze */
+    color: #0f5132;
+
+    border: none;
+    border-radius: 14px;
+
+    padding: 8px 14px;   /* smaller than Analyze */
+    cursor: pointer;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+
+.smart-btn:hover {
+    filter: brightness(0.95);
+}
+
+/* === RIGHT SIDE POPUP PANEL BACKGROUND === */
+#servicesPanel {
+    background: #e9f5ef;
+}
+
+/* === POPUP FEATURE CARDS (DARK LIKE YOUR IMAGE) === */
+.panel-card {
+    background: #1f6f54;
+    color: white;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.panel-card:hover {
+    background: #165a43;
+}
+/* ===== SMART SERVICES POPUP – DARK MINI CARDS ===== */
+
+#servicesPanel {
+    background: #eef6f1;
+    padding: 14px;
+}
+
+/* individual feature card */
+.panel-card {
+    background: #1e3f35;   /* dark green shade */
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+/* hover effect */
+.panel-card:hover {
+    transform: translateX(-3px);
+    background: #255045;
+}
+
+/* icon circle */
+.panel-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+}
+
+/* text */
+.panel-text {
+    color: #f1fdf8;
+    font-size: 13px;
+    font-weight: 500;
+}
+.smart-sub {
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0.85;
+    margin-top: 4px;
+}
+    </style>
+</head>
+
+<body>
+
+<!-- CENTER CONTENT -->
+<div class="center-box">
+    <div class="glass-box">
+        <h1 style="margin:0;">{{ t.title }}</h1>
+        <p class="subtitle">{{ t.subtitle }}</p>
+
+        <form action="/analyze" method="post" enctype="multipart/form-data">
+            <input type="file" name="leaf" required>
+
+            <select name="language">
+                <option value="en">English</option>
+                <option value="ta">Tamil (தமிழ்)</option>
+                <option value="hi">Hindi (हिंदी)</option>
+            </select>
+
+            <button type="submit" class="analyze">
+                {{ t.btn_start }}
+            </button>
+            <button type="button"
+        onclick="openServices()"
+        class="smart-btn">
+    🧠 Smart Services
+    <div class="smart-sub">AI-powered farm tools</div>
+</button>
+        </form>
+    </div>
+</div>
+<!-- SMART SERVICES SLIDE PANEL -->
+<div id="servicesPanel" class="services-panel">
+
+    <div class="panel-header">
+        🧠 Smart Services
+        <span onclick="closeServices()">✖</span>
+    </div>
+
+    <div class="panel-section">
+
+    <div class="panel-card" onclick="location.href='/disease'">
+        🦠 Disease Detection
+    </div>
+
+    <div class="panel-card" onclick="location.href='/alerts'">
+        🚨 Disease Alerts Nearby
+    </div>
+
+    <div class="panel-card" onclick="location.href='/chat'">
+        🤖 AI Farming Assistant
+    </div>
+
+    <div class="panel-card" onclick="location.href='/cultivation'">
+        🌱 Cultivation Tips
+    </div>
+
+    <div class="panel-card" onclick="location.href='/fertilizer'">
+        🧮 Fertilizer Calculator
+    </div>
+
+    <div class="panel-card" onclick="location.href='/profit'">
+        📊 Profit Calculator
+    </div>
+
+    <div class="panel-card" onclick="location.href='/marketplace'">
+        🛒 Marketplace
+    </div>
+
+</div>
+<script>
+function openServices() {
+    document.getElementById("servicesPanel").classList.add("active");
+}
+
+function closeServices() {
+    document.getElementById("servicesPanel").classList.remove("active");
+}
+</script>
+</body>
+</html>

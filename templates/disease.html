@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Instant Disease Detection</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to bottom right, #e8f5e9, #c8e6c9);
+            color: #1b5e20;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .upload-box {
+            text-align: center;
+        }
+
+        input[type="file"] {
+            margin-top: 15px;
+        }
+
+        button {
+            background: #2e7d32;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #1b5e20;
+        }
+
+        .alert {
+            background: #fff3cd;
+            border-left: 6px solid #ff9800;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        .info-box {
+            background: #f1f8e9;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📸 Instant Disease Detection</h1>
+
+    <!-- Upload Section -->
+    <div class="card upload-box">
+        <form action="/detect-disease" method="post" enctype="multipart/form-data">
+            <p><b>Upload leaf image to detect disease</b></p>
+            <input type="file" name="leaf" required>
+            <br>
+            <button type="submit">Scan Leaf</button>
+        </form>
+    </div>
+
+    <!-- Result Section -->
+    {% if disease %}
+    <div class="card">
+
+        <div class="alert">
+            ⚠ Disease Detected: {{ disease }}
+        </div>
+
+        <img src="/{{ image }}" alt="Leaf Image">
+
+        <div class="info-box">
+            <b>Symptoms:</b><br>
+            {{ symptoms }}
+        </div>
+
+        <div class="info-box">
+            <b>Treatment:</b><br>
+            {{ treatment }}
+        </div>
+
+    </div>
+    {% endif %}
+
+    <a href="/" class="back-link">⬅ Back to Home</a>
+
+</div>
+
+</body>
+</html>

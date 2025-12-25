@@ -1,0 +1,19 @@
+# Virtual environment
+tfenv/
+venv/
+env/
+
+# Python cache
+_pycache_/
+*.pyc
+
+# Database
+*.db
+
+# User generated files
+static/uploads/
+static/voice/
+
+# OS files
+.DS_Store
+Thumbs.db

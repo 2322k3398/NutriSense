@@ -1,0 +1,59 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #e9f5e9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    width: 400px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+h1 {
+    color: #2e7d32;
+}
+
+.languages button {
+    margin: 5px;
+    padding: 8px 15px;
+    border: none;
+    background: #66bb6a;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.languages button:hover {
+    background: #4caf50;
+}
+
+.upload-box {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+input[type="file"] {
+    padding: 8px;
+}
+
+.submit-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #1b5e20;
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disease Alerts Nearby</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f1f8e9;
+            margin: 0;
+            padding: 30px;
+            color: #1b5e20;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .alert-box {
+            background: #fff3cd;
+            border-left: 6px solid #ff9800;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .safe-box {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📍 Disease Alerts Nearby</h1>
+
+    <div class="card">
+        <form action="/check-alerts" method="post">
+            <label><b>Select Crop</b></label>
+            <select name="crop" required>
+                <option value="">-- Select Crop --</option>
+                <option value="Tomato">Tomato</option>
+                <option value="Rice">Rice</option>
+            </select>
+
+            <label><b>Select Area</b></label>
+            <select name="area" required>
+                <option value="">-- Select Area --</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Coimbatore">Coimbatore</option>
+                <option value="Thanjavur">Thanjavur</option>
+            </select>
+
+            <button type="submit">Check Alerts</button>
+        </form>
+    </div>
+
+    {% if crop and area %}
+    <div class="card">
+        {% if alert %}
+        <div class="alert-box">
+            ⚠ <b>Disease Alert in {{ area }}</b><br><br>
+            <b>Crop:</b> {{ crop }}<br>
+            <b>Disease:</b> {{ alert.disease }}<br>
+            <b>Risk Level:</b> {{ alert.risk }}<br><br>
+            <b>Preventive Measure:</b><br>
+            {{ alert.prevention }}
+        </div>
+        {% else %}
+        <div class="safe-box">
+            ✅ No disease alerts reported for <b>{{ crop }}</b> in <b>{{ area }}</b>.
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <a href="/">⬅ Back to Home</a>
+
+</div>
+
+</body>
+</html>

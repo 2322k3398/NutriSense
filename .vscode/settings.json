@@ -1,0 +1,13 @@
+{
+    "files.associations": {
+        "*.html": "jinja-html",
+        "*.htm": "jinja-html"
+    },
+    "emmet.includeLanguages": {
+        "jinja-html": "html"
+    },
+    "html.format.enable": false,
+    "editor.quickSuggestions": {
+        "strings": false
+    }
+}
