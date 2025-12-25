@@ -1,59 +1,144 @@
-body {
-    font-family: Arial, sans-serif;
-    background: #e9f5e9;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+/* Global Reset */
+* {
     margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif; /* Using Inter as a default modern font */
 }
 
-.container {
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+body {
+    background-color: #f0fdf4; /* Light Green Tint */
+    color: #1a2e1a;
+}
+
+/* --- Index Page Styles --- */
+.hero-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #047857 0%, #064e3b 100%);
+    color: white;
+    padding: 20px;
+}
+
+.upload-card {
     background: white;
-    padding: 30px;
-    width: 400px;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 500px;
     text-align: center;
+    color: #333;
 }
 
-h1 {
-    color: #2e7d32;
+h1 { margin-bottom: 10px; font-size: 2.5rem; }
+p.subtitle { margin-bottom: 30px; opacity: 0.9; }
+
+.form-group { margin-bottom: 20px; text-align: left; }
+label { display: block; font-weight: bold; margin-bottom: 8px; color: #065f46; }
+
+select, input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
 }
 
-.languages button {
-    margin: 5px;
-    padding: 8px 15px;
-    border: none;
-    background: #66bb6a;
+.btn-primary {
+    width: 100%;
+    background-color: #059669;
     color: white;
+    border: none;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+}
+
+.btn-primary:hover { background-color: #047857; }
+.btn-primary:active { transform: scale(0.98); }
+
+/* --- Result Page Styles --- */
+.dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #d1fae5;
+    padding-bottom: 20px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.nutrient-bar-container { margin-bottom: 15px; }
+.progress-bar {
+    width: 100%;
+    background-color: #e5e7eb;
+    height: 12px;
     border-radius: 6px;
-    cursor: pointer;
+    overflow: hidden;
+    margin-top: 5px;
 }
+.fill { height: 100%; border-radius: 6px; transition: width 1s ease-out; }
 
-.languages button:hover {
-    background: #4caf50;
-}
+/* Colors for bars */
+.fill.n { background-color: #ef4444; } /* Red */
+.fill.p { background-color: #eab308; } /* Yellow */
+.fill.k { background-color: #3b82f6; } /* Blue */
+.fill.ca { background-color: #f97316; } /* Orange */
 
-.upload-box {
+.recommendation-box {
+    background-color: #ecfdf5;
+    border-left: 5px solid #059669;
+    padding: 20px;
     margin-top: 20px;
-    margin-bottom: 20px;
+    border-radius: 0 10px 10px 0;
+    font-size: 1.1rem;
+    line-height: 1.5;
 }
 
-input[type="file"] {
-    padding: 8px;
+.chat-window {
+    height: 250px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 10px;
+    overflow-y: auto;
+    background: #f9fafb;
+    margin-bottom: 10px;
+    scroll-behavior: smooth;
 }
 
-.submit-btn {
-    margin-top: 20px;
-    padding: 10px 20px;
-    background: #2e7d32;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-}
+.chat-input-area { display: flex; gap: 10px; }
+.chat-input-area input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #ccc;}
 
-.submit-btn:hover {
-    background: #1b5e20;
+/* Responsive */
+@media (max-width: 768px) {
+    .grid-container { grid-template-columns: 1fr; }
+    .dashboard { padding: 15px; }
 }
